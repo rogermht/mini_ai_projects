@@ -15,6 +15,7 @@ model_id = "meta-llama/Llama-3.2-3B-Instruct"
 model = transformers.AutoModelForCausalLM.from_pretrained(model_id)
 tokenizer =transformers.AutoTokenizer.from_pretrained(model_id)
 
+# Load the model into a pipeline for text generation
 print(f"Loading model from {model_id}...")
 pipeline = transformers.pipeline(
     "text-generation",
@@ -29,6 +30,7 @@ messages = [
     {"role": "system", "content": "You are concise"},
     {"role": "user", "content": "Please explain LLM"},]
 
+# Run the pipeline with the messages
 print("Starting inference...")
 outputs = pipeline(
     messages,
